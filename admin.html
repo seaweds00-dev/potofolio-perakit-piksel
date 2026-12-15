@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Mini CMS — PerakitPiksel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="admin-page">
+  <header id="admin-top-bar" class="site-header">
+    <div class="container nav-container">
+      <a class="brand-wordmark" href="index.html">
+        <span class="brand-accent">Perakit</span><span class="brand-base">Piksel</span>
+      </a>
+      <a class="btn-nav-cta" href="index.html">Portofolio Publik</a>
+    </div>
+  </header>
+
+  <main id="admin-main" class="container admin-main">
+    <!-- Section Login (Tampil jika belum login) -->
+    <section id="login-section" class="auth-box">
+      <p class="section-eyebrow">Akses Terbatas</p>
+      <h1 id="login-heading" class="auth-title">Admin Login</h1>
+      <p id="login-subtitle" class="muted">Masuk untuk mengelola katalog konten portofolio.</p>
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <form id="login-form" class="form-stack">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" name="email" placeholder="nama@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" name="password" placeholder="Masukkan password" required autocomplete="current-password">
+        </div>
+        <p id="login-error" class="error-text hidden" role="alert"></p>
+        <button id="login-submit-btn" class="btn-primary btn-full" type="submit">Masuk</button>
+      </form>
+
+      <p id="login-demo-note" class="muted small-text">
+        Mode Dummy: <code>admin@perakitpiksel.dev</code> / <code>admin123</code>
+      </p>
+      <p class="small-text auth-back-wrap">
+        <a id="login-back-link" class="nav-link" href="index.html">&larr; Kembali ke Portofolio</a>
+      </p>
+    </section>
+
+    <!-- Dashboard Mini CMS (Tampil jika sudah login) -->
+    <section id="cms-dashboard" class="hidden">
+      <header id="admin-header" class="admin-header">
+        <div>
+          <p class="section-eyebrow">Mini CMS</p>
+          <h1 id="dashboard-heading" class="section-title">Dashboard Konten</h1>
+          <p id="dashboard-user" class="muted small-text"></p>
+        </div>
+        <div id="admin-header-actions" class="header-actions">
+          <a id="back-to-home-link" class="btn-secondary" href="index.html">Lihat Portofolio Publik</a>
+          <button id="logout-btn" class="btn-danger" type="button">Logout</button>
+        </div>
+      </header>
+
+      <!-- Form Tambah Konten (Create) -->
+      <section id="add-content-section" class="admin-section">
+        <h2 id="add-content-heading" class="admin-subheading">Tambah Konten Baru</h2>
+        <form id="add-content-form" class="form-stack surface-panel">
+          <div class="form-group">
+            <label for="content-title">Judul</label>
+            <input id="content-title" type="text" name="title" placeholder="Contoh: Tracker Jam Fokus Sci-Fi" required>
+          </div>
+          <div class="form-group">
+            <label for="content-category">Kategori</label>
+            <input id="content-category" type="text" name="category" placeholder="Contoh: Alat Bantu / Game UI / Otomasi" required>
+          </div>
+          <div class="form-group">
+            <label for="content-image-url">URL Gambar (Opsional)</label>
+            <input id="content-image-url" type="url" name="image_url" placeholder="https://contoh.com/gambar.png">
+          </div>
+          <div class="form-group">
+            <label for="content-summary">Ringkasan Singkat</label>
+            <textarea id="content-summary" name="summary" rows="2" placeholder="Ringkasan singkat karya atau eksperimen..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="content-body">Isi Lengkap</label>
+            <textarea id="content-body" name="content" rows="5" placeholder="Penjelasan lengkap, tujuan eksperimen, dan cara kerjanya..." required></textarea>
+          </div>
+          <p id="form-feedback" class="feedback-text hidden" role="status"></p>
+          <div>
+            <button id="add-content-submit-btn" class="btn-primary" type="submit">Simpan Konten</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+      <section id="admin-list-section" class="admin-section">
+        <h2 id="admin-list-heading" class="admin-subheading">Daftar Konten Tersimpan</h2>
+        <div id="admin-content-list" class="admin-list" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Supabase Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
